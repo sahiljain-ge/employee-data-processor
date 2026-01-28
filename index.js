@@ -42,7 +42,11 @@ const getAverageSakary = (employees) => {
   let total = 0;
   if (Array.isArray(employees)) {
     for (let i = 0; i < employees.length; i++) {
-    total += Number(employees[i].salary);
+      if (typeof employees[i].salary != 'number') {
+        total += Number(employees[i].salary);
+      } else {
+        total += employees[i].salary;
+      }
     }
     return total / employees.length;
   } else {
