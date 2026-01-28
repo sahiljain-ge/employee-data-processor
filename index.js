@@ -7,7 +7,8 @@ const employees =  [
 ];
 
 const parseEmployees = (employees) => {
-  return employees.map(employee => {
+  if (Array.isArray(employees)) {
+    return employees.map(employee => {
     const [name, age, department, salary] = employee.split(',');
     return {
       name, 
@@ -16,32 +17,47 @@ const parseEmployees = (employees) => {
       salary: Number(salary)
     }
   });
+  } else {
+    console.log('Provide valid array');
+  }
 }
 
-console.log(parseEmployees(employees));
+// console.log(parseEmployees(employees));
 
 const getEmployeesByDept = (employees, department) => {
-  const filteredEmployees = employees.filter((employee) => {
+  if (Array.isArray) {
+    const filteredEmployees = employees.filter((employee) => {
     return employee.department === department;
   });
   // console.log(filteredEmployees);
   return filteredEmployees;
+  } else {
+    console.log('Provide valid array');
+  }
 }
 
 // getEmployeesByDept(parseEmployees(employees), 'Engineering');
 
 const getAverageSakary = (employees) => {
   let total = 0;
-  for (let i = 0; i < employees.length; i++) {
-    total = total + Number(employees[i].salary);
+  if (Array.isArray(employees)) {
+    for (let i = 0; i < employees.length; i++) {
+    total += Number(employees[i].salary);
+    }
+    return total / employees.length;
+  } else {
+    console.log('Provide valid array');
   }
-  return total / employees.length;
 }
 
 // console.log(getAverageSakary(parseEmployees(employees)))
 
 const getHighEarners = (minSalary, employees) => {
-  return employees.filter((employee) => employee.salary > minSalary);
+  if (Array.isArray(employees)) { 
+    return employees.filter((employee) => employee.salary > minSalary);
+  } else {
+    console.log('Provide valid array');
+  }
 };
 
-// console.log(getHighEarners(50000, parseEmployees(employees)));
+console.log(getHighEarners('50000', parseEmployees(employees)));
