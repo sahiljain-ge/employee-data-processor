@@ -33,7 +33,7 @@ const getEmployeesByDept = (employees, department) => {
 const getAverageSakary = (employees) => {
   let total = 0;
   for (let i = 0; i < employees.length; i++) {
-    total += Number(employees[i].salary);
+    total = total + Number(employees[i].salary);
   }
   return total / employees.length;
 }
